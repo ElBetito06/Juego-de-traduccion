@@ -1,3 +1,17 @@
+// -- Pagina Principal
+// ---L Preferencias
+// ---L Solo
+// -----L Tutorial
+// -----L Empezar
+// ---L Multijugador
+// -----L Crear Sala (Publica)
+// -------L Empezar
+// -----L Unirse a Sala (publica)
+// -------L Empezar
+// -----L Invitar amigo (privado)
+// -------L Empezar
+// 
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -28,7 +42,7 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.lightBlueAccent),
       ),
       home: const MyHomePage(title: 'Combate De Idiomas Home Page'),
     );
@@ -92,7 +106,7 @@ class _MyHomePageState extends State<MyHomePage>
         children: [
           const Center(
             child: Text(
-              'Bienvenido al Combate de Idiomas',
+              'Bienvenido al Combate de Idiomas', // es un mensaje en el centro 
               style: TextStyle(fontSize: 18),
             ),
           ),
@@ -101,23 +115,17 @@ class _MyHomePageState extends State<MyHomePage>
             right: 20,
             child: FloatingActionButton(
               onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text("Arriba a la derecha"),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('cerrar'),
-                      )
-                    ]
-                  )
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const PerfilPage()),
                 );
-              }
+              },
+              child: const Icon(Icons.account_circle_rounded),
+              backgroundColor: Colors.lightBlueAccent,
             )
           )
         ],  
-      )
+      ),
       
       // floatingActionButtonLocation: : FloatingActionButtonLocation.centerDocked, Column(
       //   mainAxisSize: MainAxisSize.min,
@@ -135,9 +143,30 @@ class _MyHomePageState extends State<MyHomePage>
           //       builder: context,
           //     )
           // ),
-
+        backgroundColor: const Color.fromARGB(255, 28, 62, 89),
       );
     }
+}
+
+class PerfilPage extends StatelessWidget {
+  const PerfilPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Perfil'),
+      ),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: const Text('Regresar'),
+        ),
+      ),
+    );
   }
+}
 
 
