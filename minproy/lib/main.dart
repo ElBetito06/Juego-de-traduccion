@@ -1,32 +1,40 @@
 // -- Pagina Principal
-// ---L Preferencias
+// -- Continuar con tu leccion
+// ---L Multijugador
+// -----L Crear Sala 
+// -------L Seleccionar leccion 
+// -------L Seleccionar dificultad
+// -------L Sala publica o privada
+// -------L Invitar amigo
+// ---------L Empezar
+// -----L Unirse a Sala (publica)
+// -------L Empezar
 // ---L Solo
 // -----L Tutorial
 // -----L Empezar
-// ---L Multijugador
-// -----L Crear Sala (Publica)
-// -------L Empezar
-// -----L Unirse a Sala (publica)
-// -------L Empezar
-// -----L Invitar amigo (privado)
-// -------L Empezar
-// 
 
 import 'package:flutter/material.dart';
-
-void main() {
+import 'PerfilPage.dart';
+import 'Multiplyer.dart';
+import 'Local.dart';
+void main() 
+{
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatelessWidget 
+{
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context) 
+  {
+    return MaterialApp
+    (
       title: 'Combate De Idiomas',
-      theme: ThemeData(
+      theme: ThemeData
+      (
         // This is the theme of your application.
         //
         // TRY THIS: Try running your application with "flutter run". You'll see
@@ -49,7 +57,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyHomePage extends StatefulWidget {
+class MyHomePage extends StatefulWidget 
+{
   const MyHomePage({super.key, required this.title});
 
   // This widget is the home page of your application. It is stateful, meaning
@@ -71,8 +80,10 @@ class _MyHomePageState extends State<MyHomePage>
 {
   int _counter = 0;
 
-  void _incrementCounter() {
-    setState(() {
+  void _incrementCounter() 
+  {
+    setState(() 
+    {
       // This call to setState tells the Flutter framework that something has
       // changed in this State, which causes it to rerun the build method below
       // so that the display can reflect the updated values. If we changed
@@ -83,38 +94,97 @@ class _MyHomePageState extends State<MyHomePage>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
+  {
     // This method is rerun every time setState is called, for instance as done
     // by the _incrementCounter method above.
     //
     // The Flutter framework has been optimized to make rerunning build methods
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
+    return Scaffold
+    (
+      appBar: AppBar
+      (
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Stack(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        children: [
-          const Center(
-            child: Text(
-              'Bienvenido al Combate de Idiomas', // es un mensaje en el centro 
-              style: TextStyle(fontSize: 18),
+      body: Stack
+      (
+        children: 
+        [
+          Center
+          (
+            child: Column
+            (
+              mainAxisSize: MainAxisSize.min,
+              children: 
+              [
+                const Text
+                (
+                  'Bienvenido al Combate de Idiomas',
+                  style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 30),
+                ElevatedButton
+                (
+                  onPressed: () 
+                  {
+                    showDialog
+                    (
+                      context: context,
+                      builder: (context) => AlertDialog
+                      (
+                        title: const Text('¡Continuar!'),
+                        content: const Text('¿Cómo quieres continuar tu lección?'),
+                        actions: 
+                        [
+                          TextButton
+                          (
+                            onPressed: () 
+                            {
+                              Navigator.pop(context);
+                              Navigator.push
+                              (
+                                context,
+                                MaterialPageRoute(builder: (context) => const LocalPage()),
+                              );
+                            },
+                            child: const Text('Local'),
+                          ),
+                          TextButton
+                          (
+                            onPressed: () 
+                            {
+                              Navigator.pop(context);
+                              Navigator.push
+                              (
+                                context,
+                                MaterialPageRoute(builder: (context) => const MultijugadorPage()),
+                              );
+                            },
+                            child: const Text('Multijugador'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.lightBlueAccent,
+                  ),
+                  child: const Text('Continuar con tu lección'),
+                ),
+              ],
             ),
           ),
-          Positioned(
+          Positioned
+          (
             top: 20,
             right: 20,
-            child: FloatingActionButton(
-              onPressed: () {
+            child: FloatingActionButton
+            (
+              onPressed: () 
+              {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const PerfilPage()),
@@ -122,51 +192,14 @@ class _MyHomePageState extends State<MyHomePage>
               },
               child: const Icon(Icons.account_circle_rounded),
               backgroundColor: Colors.lightBlueAccent,
-            )
-          )
-        ],  
+            ),
+          ),
+        ],
       ),
-      
-      // floatingActionButtonLocation: : FloatingActionButtonLocation.centerDocked, Column(
-      //   mainAxisSize: MainAxisSize.min,
-      //   children: [
-      //     FloatingActionButton(
-      //       onPressed: _incrementCounter,
-      //       tooltip: 'Increment',
-      //       child: const Icon(Icons.add),
-      //     ),
-      //     const SizedBox(height: 10),
-          // FloatingActionButton(
-          //   onPressed: () { // Metodo que abra un popup, dialog, o una ventana nueva
-          //     showDialog(
-          //       context: context,
-          //       builder: context,
-          //     )
-          // ),
-        backgroundColor: const Color.fromARGB(255, 28, 62, 89),
-      );
-    }
-}
-
-class PerfilPage extends StatelessWidget {
-  const PerfilPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Perfil'),
-      ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          child: const Text('Regresar'),
-        ),
-      ),
+      backgroundColor: const Color.fromARGB(255, 28, 62, 89),
     );
   }
 }
+
 
 
