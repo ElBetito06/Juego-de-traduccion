@@ -13,10 +13,18 @@
 // -----L Tutorial
 // -----L Empezar
 
+/*
+Estoy contruyendo una app donde los jugadores pelean entre ellos usando palabras, similar a los peleadores de tecleados pero usando un lenguaje diferente
+
+
+Quiero mostrar una pagina nueva donde tiene un mapa y un personaje. Hay puntos de interes alrededor donde el usuario le puede picar para mover el personaje a esa posicion. Agrega un boton antes del primer ElevateButton en la clase _MyHomePageState. Este boton te lleva a la pagina nueva con el mapa. Pon el codigo del mapa en una clase nueva en su proprio archivo llamado Mapa.dart. En el mapa pon al personaje en el centro y detecta cuando el jugador le pica al mapa. Mueve al personaje a esa posicion y espera a que lo muevan a otra pocision.
+*/
+
 import 'package:flutter/material.dart';
 import 'PerfilPage.dart';
 import 'Multiplyer.dart';
 import 'Local.dart';
+import 'Mapa.dart';
 void main() 
 {
   runApp(const MyApp());
@@ -120,6 +128,18 @@ class _MyHomePageState extends State<MyHomePage>
               mainAxisSize: MainAxisSize.min,
               children: 
               [
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const MapaPage()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.greenAccent,
+                  ),
+                  child: const Text('Ir al Mapa'),
+                ),
                 const Text
                 (
                   'Bienvenido al Combate de Idiomas',
