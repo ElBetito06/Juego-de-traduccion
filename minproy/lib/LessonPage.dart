@@ -22,7 +22,11 @@ class LessonPage extends StatefulWidget
 // +---+---+---+---+---+
 // En mi juego de traducciones, quiero poder armar una oracion simple en ingles que haga sentido usando palabras dentro de un diccionario. Ocupo encontrar la mejor manera para poder construir oraciones en ingles que tengan sentido con palabras que se encuentren dentro de un diccionario. Puedo usar una biblioteca o herramienta externa, pero quiero que las oraciones sean aleatorias y hagan sentido.
 
-// En mi juego de traducciones, quiero remplazar la manera de responder las preguntas con una forma de burbujas de texto para que el jugador solo tenga que darle click a las palabras en el orden correcto de la oracion original. Deberia de tener las palabras correctas proporcionadas por la traduccion y algunas palabras aleatorea incorrectas. 
+// En la clase de lessonpage, quiero remplazar la manera de responder las preguntas con una forma de opcion multiple, donde el jugador solo tenga que darle click a las optiones para formar una oracion, en el orden correcto de la oracion original. Deberia de tener las palabras correctas proporcionadas por la traduccion y algunas palabras aleatorea incorrectas. 
+
+// En la clase de lessonpage, quiero remplazar como responde el jugador a las preguntas. En vez de escribir la oracion manualmente, le mostramos al jugador varias opciones de frases. Las opciones deberian tener todas las respuestas corectas y algunas incorectas para darle un reto al jugador. Ya tenemos el sistem de traduccion y de respuestas, 
+
+// Crea una clase nueva en un archivo llamado SentenceEngine. Cuando se crea un objeto de esta clase, toma un diccionario de entrada. Este diccionario tiene strings como llaves que serian las palabras a traducir y el contenido son strings de la traduccion. El motor guarda este diccionario localmente para acceso despues. Este motor tiene un metodo publico que se llama "GetQuestionAndAnswer", en donde el motor va a construir una oracion con las palabras del diccionario, y otra oracion con las traducciones de cada palabra. Este metodo va a regresar el las dos oraciones en forma de tuple si se puede, sino como struct llamadas pregunta, respuesta. 
 
 
 // Diccionario de palabras disponibles
