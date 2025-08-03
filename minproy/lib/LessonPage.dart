@@ -38,6 +38,7 @@ String generateRandomSentence() {
   final object = objects[random.nextInt(objects.length)];
   return '$subject $verb $object.';
 }
+//
 
 class _LessonPageState extends State<LessonPage> {
   String _currentSentence = generateRandomSentence();
