@@ -22,6 +22,8 @@ class LessonPage extends StatefulWidget
 // +---+---+---+---+---+
 // En mi juego de traducciones, quiero poder armar una oracion simple en ingles que haga sentido usando palabras dentro de un diccionario. Ocupo encontrar la mejor manera para poder construir oraciones en ingles que tengan sentido con palabras que se encuentren dentro de un diccionario. Puedo usar una biblioteca o herramienta externa, pero quiero que las oraciones sean aleatorias y hagan sentido.
 
+// En mi juego de traducciones, quiero remplazar la manera de responder las preguntas con una forma de burbujas de texto para que el jugador solo tenga que darle click a las palabras en el orden correcto de la oracion original. Deberia de tener las palabras correctas proporcionadas por la traduccion y algunas palabras aleatorea incorrectas. 
+
 
 // Diccionario de palabras disponibles
 final List<String> subjects = ['The cat', 'A dog', 'My friend', 'The teacher', 'A child'];
@@ -36,7 +38,6 @@ String generateRandomSentence() {
   final object = objects[random.nextInt(objects.length)];
   return '$subject $verb $object.';
 }
-//
 
 class _LessonPageState extends State<LessonPage> {
   String _currentSentence = generateRandomSentence();
