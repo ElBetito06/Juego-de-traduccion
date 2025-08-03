@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'LessonPage.dart';
 
 class LocalPage extends StatelessWidget 
 {
@@ -12,10 +13,14 @@ class LocalPage extends StatelessWidget
       appBar: AppBar(title: const Text('Modo Local')),
       body: Center
       (
-        child: ElevatedButton
-        (
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Regresar'),
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const LessonPage()),
+            );
+          },
+          child: const Text('Iniciar lección'),
         ),
       ),
     );

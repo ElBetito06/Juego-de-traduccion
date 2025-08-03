@@ -11,6 +11,8 @@
 */
 
 import 'package:flutter/material.dart';
+import 'Local.dart';
+import 'Multiplyer.dart';
 
 class MapaPage extends StatefulWidget {
   const MapaPage({super.key});
@@ -34,6 +36,48 @@ class _MapaPageState extends State<MapaPage>
     });
   }
 
+  void mostrarPopupModoJuego(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('¡Continuar!'),
+        content: const Text('¿Cómo quieres continuar tu lección?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              mostrarLocal(context);
+            },
+            child: const Text('Local'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              mostrarMultijugador(context);
+            },
+            child: const Text('Multijugador'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Navega a la pantalla LocalPage
+  void mostrarLocal(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const LocalPage()),
+    );
+  }
+
+  // Navega a la pantalla MultijugadorPage
+  void mostrarMultijugador(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const MultijugadorPage()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,12 +97,18 @@ class _MapaPageState extends State<MapaPage>
                 Positioned(
                   left: size.width * 0.2 - 15,
                   top: size.height * 0.2 - 15,
-                  child: const Icon(Icons.star, color: Colors.orange, size: 30),
+                  child: GestureDetector(
+                    onTap: () => mostrarPopupModoJuego(context),
+                    child: const Icon(Icons.star, color: Colors.orange, size: 30),
+                  ),
                 ),
                 Positioned(
-                  left: size.width * 0.8 - 15, // inv esto
+                  left: size.width * 0.8 - 15, 
                   top: size.height * 0.7 - 15,
-                  child: const Icon(Icons.star, color: Colors.orange, size: 30),
+                  child: GestureDetector(
+                    onTap: () => mostrarPopupModoJuego(context),
+                    child: const Icon(Icons.star, color: Colors.orange, size: 30),
+                  ),
                 ),
                 // Personaje
                 AnimatedPositioned(

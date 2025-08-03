@@ -21,9 +21,9 @@ Quiero mostrar una pagina nueva donde tiene un mapa y un personaje. Hay puntos d
 */
 
 import 'package:flutter/material.dart';
-import 'PerfilPage.dart';
-import 'Multiplyer.dart';
-import 'Local.dart';
+// import 'PerfilPage.dart'; // Antes: Botón para perfil
+// import 'Multiplyer.dart'; // Antes: Opción multijugador
+// import 'Local.dart'; // Antes: Opción local
 import 'Mapa.dart';
 void main() 
 {
@@ -86,20 +86,7 @@ class MyHomePage extends StatefulWidget
 
 class _MyHomePageState extends State<MyHomePage> 
 {
-  int _counter = 0;
-
-  void _incrementCounter() 
-  {
-    setState(() 
-    {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  // Antes: Contador y función de incremento para ejemplo de Flutter
 
   @override
   Widget build(BuildContext context) 
@@ -110,111 +97,26 @@ class _MyHomePageState extends State<MyHomePage>
     // The Flutter framework has been optimized to make rerunning build methods
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
-    return Scaffold
-    (
-      appBar: AppBar
-      (
+    return Scaffold(
+      appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Stack
-      (
-        children: 
-        [
-          Center
-          (
-            child: Column
-            (
-              mainAxisSize: MainAxisSize.min,
-              children: 
-              [
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const MapaPage()),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent,
-                  ),
-                  child: const Text('Ir al Mapa'),
-                ),
-                const Text
-                (
-                  'Bienvenido al Combate de Idiomas',
-                  style: TextStyle(fontSize: 18),
-                ),
-                const SizedBox(height: 30),
-                ElevatedButton
-                (
-                  onPressed: () 
-                  {
-                    showDialog
-                    (
-                      context: context,
-                      builder: (context) => AlertDialog
-                      (
-                        title: const Text('¡Continuar!'),
-                        content: const Text('¿Cómo quieres continuar tu lección?'),
-                        actions: 
-                        [
-                          TextButton
-                          (
-                            onPressed: () 
-                            {
-                              Navigator.pop(context);
-                              Navigator.push
-                              (
-                                context,
-                                MaterialPageRoute(builder: (context) => const LocalPage()),
-                              );
-                            },
-                            child: const Text('Local'),
-                          ),
-                          TextButton
-                          (
-                            onPressed: () 
-                            {
-                              Navigator.pop(context);
-                              Navigator.push
-                              (
-                                context,
-                                MaterialPageRoute(builder: (context) => const MultijugadorPage()),
-                              );
-                            },
-                            child: const Text('Multijugador'),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.lightBlueAccent,
-                  ),
-                  child: const Text('Continuar con tu lección'),
-                ),
-              ],
-            ),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const MapaPage()),
+            );
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.greenAccent,
+            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+            textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
-          Positioned
-          (
-            top: 20,
-            right: 20,
-            child: FloatingActionButton
-            (
-              onPressed: () 
-              {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const PerfilPage()),
-                );
-              },
-              child: const Icon(Icons.account_circle_rounded),
-              backgroundColor: Colors.lightBlueAccent,
-            ),
-          ),
-        ],
+          child: const Text('Jugar'),
+        ),
       ),
       backgroundColor: const Color.fromARGB(255, 28, 62, 89),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'SalaPage.dart';
 
 
 class MultijugadorPage extends StatelessWidget 
@@ -119,8 +120,17 @@ class _CrearSalaDialogState extends State<CrearSalaDialog> {
         ),
         TextButton(
           onPressed: () {
-            // Aquí podrías agregar la lógica para crear la sala
             Navigator.pop(context);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SalaPage(
+                  leccion: _leccionSeleccionada,
+                  esPrivada: _esPrivada,
+                  amigo: _amigoController.text,
+                ),
+              ),
+            );
           },
           child: const Text('Crear'),
         ),
