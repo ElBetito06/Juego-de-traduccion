@@ -1,6 +1,8 @@
 
+
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'SentenceEngine.dart';
 
 class LessonPage extends StatefulWidget 
 {
@@ -44,41 +46,91 @@ String generateRandomSentence() {
 }
 //
 
+
 class _LessonPageState extends State<LessonPage> {
-  String _currentSentence = generateRandomSentence();
+  // Diccionario de ejemplo para el motor
+  final Map<String, String> _dictionary = {
+    'The': 'El',
+    'cat': 'gato',
+    'eats': 'come',
+    'an': 'una',
+    'apple': 'manzana',
+    'A': 'Un',
+    'dog': 'perro',
+    'likes': 'le gusta',
+    'the': 'la',
+    'house': 'casa',
+    'My': 'Mi',
+    'friend': 'amigo',
+    'sees': 've',
+    'a': 'un',
+    'book': 'libro',
+    'teacher': 'maestro',
+    'reads': 'lee',
+    'writes': 'escribe',
+    'plays': 'juega',
+    'with': 'con',
+    'ball': 'pelota',
+    'table': 'mesa',
+    'child': 'niño',
+  };
+
+  late SentenceEngine _engine;
+  String _question = '';
+  String _answer = '';
+  List<String> _options = [];
+  List<String> _selected = [];
   String? _error;
   bool _showNext = false;
-  late final TextEditingController _controller;
+
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController();
+    _engine = SentenceEngine(_dictionary);
+    _generateQuestion();
   }
+
+  void _generateQuestion() {
+    final Map<String, String> result = _engine.GetQuestionAndAnswer(); // [[En, Es], [En, Es], [En, Es]]
+    Iterable<String> iteradorResultados = result.keys;
+    
+    iteradorResultados.forEach((enIngles)
+    {
+      // Para cada llave (pregunta), muestrala arriba
+      String enEspanol = result[enIngles] ?? "";
+      // Para cada contenido de esa llave, muestra la burbuja
+    });
+
+    _selected.clear(); // checar esto
+    _options = _question.split(' ');
+    // Agregar palabras incorrectas para el reto
+    final allWords = _dictionary.keys.toList();
+    allWords.shuffle();
+    while (_options.length < 6 && allWords.isNotEmpty) {
+      final word = allWords.removeLast();
+      if (!_options.contains(word)) _options.add(word);
+    }
+    _options.shuffle();
+    _error = null;
+    _showNext = false;
+    setState(() {});
+  }
+
 
   @override
   void dispose() {
-    _controller.dispose();
     super.dispose();
   }
 
   // Aquí podrías usar un diccionario o API para obtener la traducción correcta
-  String _getExpectedTranslation(String sentence) {
-    // Ejemplo simple: solo para demo, deberías usar un sistema real de traducción
-    // o un diccionario de oraciones generadas y sus traducciones
-    if (sentence.startsWith('The cat')) return 'El gato ' + sentence.substring(7).replaceAll('eats', 'come').replaceAll('likes', 'le gusta').replaceAll('sees', 've').replaceAll('reads', 'lee').replaceAll('writes', 'escribe').replaceAll('plays with', 'juega con').replaceAll('an apple', 'una manzana').replaceAll('the house', 'la casa').replaceAll('a book', 'un libro').replaceAll('the ball', 'la pelota').replaceAll('a table', 'una mesa').replaceAll('.', '');
-    if (sentence.startsWith('A dog')) return 'Un perro ' + sentence.substring(5).replaceAll('eats', 'come').replaceAll('likes', 'le gusta').replaceAll('sees', 've').replaceAll('reads', 'lee').replaceAll('writes', 'escribe').replaceAll('plays with', 'juega con').replaceAll('an apple', 'una manzana').replaceAll('the house', 'la casa').replaceAll('a book', 'un libro').replaceAll('the ball', 'la pelota').replaceAll('a table', 'una mesa').replaceAll('.', '');
-    if (sentence.startsWith('My friend')) return 'Mi amigo ' + sentence.substring(9).replaceAll('eats', 'come').replaceAll('likes', 'le gusta').replaceAll('sees', 've').replaceAll('reads', 'lee').replaceAll('writes', 'escribe').replaceAll('plays with', 'juega con').replaceAll('an apple', 'una manzana').replaceAll('the house', 'la casa').replaceAll('a book', 'un libro').replaceAll('the ball', 'la pelota').replaceAll('a table', 'una mesa').replaceAll('.', '');
-    if (sentence.startsWith('The teacher')) return 'El maestro ' + sentence.substring(11).replaceAll('eats', 'come').replaceAll('likes', 'le gusta').replaceAll('sees', 've').replaceAll('reads', 'lee').replaceAll('writes', 'escribe').replaceAll('plays with', 'juega con').replaceAll('an apple', 'una manzana').replaceAll('the house', 'la casa').replaceAll('a book', 'un libro').replaceAll('the ball', 'la pelota').replaceAll('a table', 'una mesa').replaceAll('.', '');
-    if (sentence.startsWith('A child')) return 'Un niño ' + sentence.substring(7).replaceAll('eats', 'come').replaceAll('likes', 'le gusta').replaceAll('sees', 've').replaceAll('reads', 'lee').replaceAll('writes', 'escribe').replaceAll('plays with', 'juega con').replaceAll('an apple', 'una manzana').replaceAll('the house', 'la casa').replaceAll('a book', 'un libro').replaceAll('the ball', 'la pelota').replaceAll('a table', 'una mesa').replaceAll('.', '');
-    return '';
-  }
+
+
 
   void _checkAnswer() {
-    final expected = _getExpectedTranslation(_currentSentence).toLowerCase().trim();
-    final user = _controller.text.toLowerCase().trim();
+    final user = _selected.join(' ');
     setState(() {
-      if (user == expected && expected.isNotEmpty) {
+      if (user == _question) {
         _error = null;
         _showNext = true;
       } else {
@@ -88,13 +140,9 @@ class _LessonPageState extends State<LessonPage> {
     });
   }
 
+
   void _nextSentence() {
-    setState(() {
-      _currentSentence = generateRandomSentence();
-      _controller.clear();
-      _error = null;
-      _showNext = false;
-    });
+    _generateQuestion();
   }
 
   @override
@@ -112,22 +160,34 @@ class _LessonPageState extends State<LessonPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Traduce la siguiente oración al español:', style: TextStyle(fontSize: 20)),
+            const Text('Arma la oración en inglés:', style: TextStyle(fontSize: 20)),
             const SizedBox(height: 16),
-            Text(_currentSentence, style: const TextStyle(fontSize: 24, color: Colors.blueGrey)),
+            Text(_answer, style: const TextStyle(fontSize: 22, color: Colors.blueGrey)),
             const SizedBox(height: 24),
-            TextField(
-              enabled: !_showNext,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Tu traducción',
-              ),
-              controller: _controller,
-              onSubmitted: (_) => !_showNext ? _checkAnswer() : null,
+            Wrap(
+              spacing: 8,
+              children: _options.map((word) {
+                final isSelected = _selected.contains(word);
+                return ElevatedButton(
+                  onPressed: _showNext || isSelected
+                      ? null
+                      : () {
+                          setState(() {
+                            _selected.add(word);
+                          });
+                        },
+                  child: Text(word),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: isSelected ? Colors.grey[400] : null,
+                  ),
+                );
+              }).toList(),
             ),
             const SizedBox(height: 16),
+            Text(_selected.join(' '), style: const TextStyle(fontSize: 18)),
+            const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: _showNext ? null : _checkAnswer,
+              onPressed: _showNext || _selected.length != _question.split(' ').length ? null : _checkAnswer,
               child: const Text('Comprobar'),
             ),
             if (_error != null)
@@ -138,7 +198,7 @@ class _LessonPageState extends State<LessonPage> {
             if (_showNext && _error == null)
               Padding(
                 padding: const EdgeInsets.only(top: 20),
-                child: Text('¡Correcto!', style: TextStyle(color: Colors.green[700], fontWeight: FontWeight.bold)),
+                child: Text('¡Correcto!', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
               ),
             const SizedBox(height: 24),
             if (_showNext)
